@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sarkor Business — платформа продаж</title>
+<style>
+:root{--b:#0b5cff;--d:#0a1f44;--bg:#f3f6fb;--t:#0d1b33;--m:#5b6b86;--ln:#dbe3f0;--ok:#0f9d6a}
+*{box-sizing:border-box;margin:0}body{font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.top{background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:20px;padding:10px 4vw;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.lg{font-weight:800;color:var(--b);font-size:20px;letter-spacing:.04em}.sp{margin-left:auto;color:var(--m);font-size:13px}
+main{padding:24px 4vw;max-width:1200px;margin:0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:9px 18px;font:600 14px inherit;cursor:pointer;color:var(--m);min-height:42px}.tab.on{background:var(--d);color:#fff;border-color:var(--d)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:20px;margin-bottom:16px}
+h2{font-size:22px;margin-bottom:12px}h3{font-size:16px;margin:0 0 10px}
+input,select{font:inherit;border:1px solid var(--ln);border-radius:12px;padding:9px 10px;min-height:42px;background:#fff;color:var(--t);max-width:100%}
+.btn{border:0;border-radius:999px;padding:10px 22px;font:600 15px inherit;background:var(--b);color:#fff;cursor:pointer;min-height:42px}.btn.g{background:#e6edfb;color:var(--b)}.btn.s{padding:6px 14px;min-height:34px;font-size:13px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}.f label{display:grid;gap:3px;font-size:12px;color:var(--m)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--m);font-size:12px}td.r,th.r{text-align:right}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}.k div{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px}.k b{display:block;font-size:26px;color:var(--b)}.k span{color:var(--m);font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bar{height:8px;background:#e6edfb;border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--b)}
+.err{color:#c0392b;margin-top:8px}.okm{color:var(--ok);margin-top:8px}
+#login{max-width:380px;margin:12vh auto}#login input{width:100%;margin-bottom:10px}
+a{color:var(--b)}
+</style></head><body><div id="app"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n||0).toLocaleString('ru-RU')+' сум';
+async function api(m,u,b,raw){const r=await fetch(u,{method:m,headers:{'X-Requested-With':'fetch','Content-Type':raw?'text/plain':'application/json'},body:b===undefined?undefined:raw?b:JSON.stringify(b)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'Ошибка'),{code:r.status});return j}
+let ME=null,TAB='sales',OBJ=[];
+const SV=['Интернет','Видеонаблюдение','Телефония','ЦОД','Резерв','Другое'];
+async function start(){try{ME=await api('GET','/api/me');OBJ=await api('GET','/api/objects');shell()}catch(e){loginView()}}
+function loginView(){$('#app').innerHTML='<div class="card" id="login"><h2>Sarkor Business</h2><input id="lg" placeholder="Логин" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="go" style="width:100%">Войти</button><div class="err" id="le"></div></div>';
+ const go=async()=>{try{await api('POST','/api/login',{login:$('#lg').value,pass:$('#pw').value});start()}catch(e){$('#le').textContent=e.message}};$('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()}}
+function shell(){const adm=ME.role==='admin',T=[['sales',adm?'Все продажи':'Мои продажи']].concat(adm?[['dash','Дашборд'],['data','Данные'],['users','Пользователи']]:[]);
+ $('#app').innerHTML='<div class="top"><span class="lg">BUSINESS</span><a href="/present.html" target="_blank">Презентация</a><span class="sp">'+esc(ME.name)+' · '+(adm?'админ':'менеджер')+'</span><button class="btn s g" id="out">Выйти</button></div><main><div class="tabs">'+T.map(t=>'<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div id="view"></div></main>';
+ $('#out').onclick=async()=>{await api('POST','/api/logout',{});ME=null;loginView()};
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;shell()});({sales,dash,data,users})[TAB]()}
+async function sales(){const L=await api('GET','/api/sales'),adm=ME.role==='admin';let M=0,O=0;L.forEach(s=>{M+=s.qty*s.monthly;O+=s.qty*s.once});
+ const ko=['БЦ','ТРЦ','ОКН'];
+ $('#view').innerHTML='<div class="card"><h2>Записать продажу</h2><div class="f"><label>Объект<select id="o">'+ko.map(k=>'<optgroup label="'+k+'">'+OBJ.filter(o=>o.kind===k).map(o=>'<option value="'+o.id+'">'+esc(o.name)+'</option>').join('')+'</optgroup>').join('')+'</select></label><label>Клиент<input id="c"></label><label>Услуга<select id="s">'+SV.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Тариф<input id="t"></label><label>Кол-во<input id="q" inputmode="numeric" value="1"></label><label>В месяц за ед., сум<input id="m" inputmode="numeric"></label><label>Разово за ед., сум<input id="w" inputmode="numeric"></label><button class="btn" id="sv">Сохранить</button></div><div class="err" id="e"></div></div>'+
+ '<div class="k"><div><b>'+L.length+'</b><span>продаж</span></div><div><b>'+fmt(M)+'</b><span>в месяц</span></div><div><b>'+fmt(O)+'</b><span>разовые</span></div></div>'+
+ '<div class="card"><table><tr><th>Дата</th>'+(adm?'<th>Менеджер</th>':'')+'<th>Объект</th><th>Клиент</th><th>Услуга</th><th class="r">Кол-во</th><th class="r">В месяц</th><th class="r">Разово</th>'+(adm?'<th></th>':'')+'</tr>'+L.map(s=>'<tr><td>'+esc(s.created.slice(0,10))+'</td>'+(adm?'<td>'+esc(s.manager)+'</td>':'')+'<td>'+esc(s.kind)+' · '+esc(s.object)+'</td><td>'+esc(s.client)+'</td><td>'+esc(s.service)+' '+esc(s.tariff)+'</td><td class="r">'+s.qty+'</td><td class="r">'+fmt(s.qty*s.monthly)+'</td><td class="r">'+fmt(s.qty*s.once)+'</td>'+(adm?'<td><button class="btn s g" data-d="'+s.id+'">×</button></td>':'')+'</tr>').join('')+'</table></div>';
+ $('#sv').onclick=async()=>{try{await api('POST','/api/sales',{object_id:$('#o').value,client:$('#c').value,service:$('#s').value,tariff:$('#t').value,qty:$('#q').value,monthly:$('#m').value,once:$('#w').value});sales()}catch(e){$('#e').textContent=e.message}};
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(confirm('Удалить продажу?')){await api('DELETE','/api/sales/'+b.dataset.d);sales()}})}
+async function dash(){const d=await api('GET','/api/dash');const K=['БЦ','ТРЦ','ОКН'];
+ const ob=k=>d.objects.filter(x=>x.kind===k),tot=k=>ob(k).reduce((a,x)=>a+x.n,0),sk=k=>d.salesKind.find(x=>x.kind===k)||{n:0,m:0,o:0},ck=k=>d.clients.find(x=>x.kind===k)||{n:0,m:0};
+ const sm=d.salesMgr.reduce((a,x)=>a+x.m,0),mx=Math.max(1,...d.salesMgr.map(x=>x.m));
+ $('#view').innerHTML='<div class="k"><div><b>'+K.reduce((a,k)=>a+tot(k),0)+'</b><span>объектов (БЦ, ТРЦ, ОКН)</span></div><div><b>'+d.salesMgr.reduce((a,x)=>a+x.n,0)+'</b><span>продаж</span></div><div><b>'+fmt(sm)+'</b><span>продано в месяц</span></div><div><b>'+fmt(d.salesMgr.reduce((a,x)=>a+x.o,0))+'</b><span>разовые платежи</span></div></div>'+
+ '<div class="g3">'+K.map(k=>'<div class="card"><h3>'+k+'</h3><div class="k" style="grid-template-columns:1fr 1fr;margin:0 0 10px"><div><b>'+tot(k)+'</b><span>объектов</span></div><div><b>'+ck(k).n+'</b><span>клиентов в базе</span></div></div><table>'+ob(k).map(x=>'<tr><td>'+esc(x.status||'без статуса')+'</td><td class="r">'+x.n+'</td></tr>').join('')+'</table><p style="margin-top:10px;color:var(--m)">Продано: '+sk(k).n+' · '+fmt(sk(k).m)+'/мес</p></div>').join('')+'</div>'+
+ '<div class="g3"><div class="card"><h3>Кто что продал</h3>'+(d.salesMgr.map(x=>'<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>'+esc(x.name)+'</b><span>'+fmt(x.m)+'/мес · '+x.n+' прод.</span></div><div class="bar"><i style="width:'+x.m/mx*100+'%"></i></div></div>').join('')||'<p style="color:var(--m)">Продаж пока нет</p>')+'</div>'+
+ '<div class="card"><h3>Топ объектов по продажам</h3><table>'+(d.topObjects.map(x=>'<tr><td>'+esc(x.kind)+' · '+esc(x.name)+'</td><td class="r">'+x.n+'</td><td class="r">'+fmt(x.m)+'</td></tr>').join('')||'<tr><td style="color:var(--m)">Нет данных</td></tr>')+'</table></div></div>'}
+function data(){$('#view').innerHTML='<div class="card"><h2>Загрузка данных</h2><p style="color:var(--m);margin-bottom:12px">Сохраните лист Excel как CSV (UTF-8) или опубликуйте лист Google Таблиц в CSV. Повторная загрузка обновляет данные без дублей.</p><div class="f"><label>Что грузим<select id="ty"><option value="objects">Объекты: тип, название, статус</option><option value="clients">Клиенты и услуги: тип, объект, клиент, услуга, тариф, абонплата, разово</option></select></label><label>Файл CSV<input type="file" id="fl" accept=".csv,.txt"></label><button class="btn" id="up">Загрузить файл</button></div><div class="f" style="margin-top:14px"><label style="grid-column:span 2">Ссылка Google Таблиц (опубликовано в CSV)<input id="gu" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"></label><button class="btn g" id="gs">Синхронизировать</button></div><div id="r"></div></div>';
+ const show=(r,bad)=>{$('#r').innerHTML='<div class="'+(bad?'err':'okm')+'">'+esc(r)+'</div>'};
+ $('#up').onclick=async()=>{const f=$('#fl').files[0];if(!f)return show('Выберите файл',1);try{const r=await api('POST','/api/import/csv?type='+$('#ty').value,await f.text(),1);OBJ=await api('GET','/api/objects');show('Загружено: '+r.ok+', пропущено: '+r.skip)}catch(e){show(e.message,1)}};
+ $('#gs').onclick=async()=>{try{const r=await api('POST','/api/import/gsheet',{type:$('#ty').value,url:$('#gu').value});OBJ=await api('GET','/api/objects');show('Загружено: '+r.ok+', пропущено: '+r.skip)}catch(e){show(e.message,1)}}}
+async function users(){const L=await api('GET','/api/users');
+ $('#view').innerHTML='<div class="card"><h2>Новый пользователь</h2><div class="f"><label>Логин<input id="ul"></label><label>Имя<input id="un"></label><label>Роль<select id="ur"><option value="manager">менеджер</option><option value="admin">админ</option></select></label><label>Пароль (от 8)<input id="up" type="password"></label><button class="btn" id="ua">Создать</button></div><div class="err" id="ue"></div></div><div class="card"><table><tr><th>Логин</th><th>Имя</th><th>Роль</th><th></th></tr>'+L.map(u=>'<tr><td>'+esc(u.login)+'</td><td>'+esc(u.name)+'</td><td>'+esc(u.role)+(u.active?'':' (отключён)')+'</td><td><button class="btn s g" data-r="'+u.id+'">Новый пароль</button> <button class="btn s g" data-a="'+u.id+'" data-v="'+(u.active?0:1)+'">'+(u.active?'Отключить':'Включить')+'</button></td></tr>').join('')+'</table></div>';
+ $('#ua').onclick=async()=>{try{await api('POST','/api/users',{login:$('#ul').value,name:$('#un').value,role:$('#ur').value,pass:$('#up').value});users()}catch(e){$('#ue').textContent=e.message}};
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const p=prompt('Новый пароль (от 8 символов):');if(p){try{await api('POST','/api/users/'+b.dataset.r+'/reset',{pass:p});alert('Пароль изменён')}catch(e){alert(e.message)}}});
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{try{await api('POST','/api/users/'+b.dataset.a+'/active',{active:+b.dataset.v==1});users()}catch(e){alert(e.message)}})}
+start();
+</script></body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sarkor Business — предложение для бизнес-центра</title>
+<style>
+:root{--b:#0b5cff;--d:#0a1f44;--bg:#f3f6fb;--t:#0d1b33;--m:#5b6b86;--ok:#0f9d6a;--ln:#dbe3f0;--r:22px}
+@media(prefers-color-scheme:dark){:root{--bg:#f3f6fb}}
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--t);background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+section{min-height:100vh;padding:72px 6vw;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(34px,6vw,72px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
+p.l{color:var(--m);max-width:60ch;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--d),#123a8f 70%,var(--b));color:#fff}
+.hero p.l{color:#cfe0ff;margin:18px 0 28px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 28px;font:600 16px inherit;background:var(--b);color:#fff;cursor:pointer;min-height:48px}
+.hero .btn{background:#fff;color:var(--d)}
+.btn.g{background:#e6edfb;color:var(--b)}.btn.s{padding:8px 16px;min-height:40px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:30px}
+.card{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--ln)}
+.card h3{font-size:20px;margin-bottom:6px}.card p{color:var(--m)}
+.card .k{font-size:13px;color:var(--b);font-weight:600;margin-top:12px}
+.stat{font-size:clamp(40px,5vw,64px);font-weight:700;color:var(--b);line-height:1}
+nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+nav a{width:11px;height:11px;border-radius:50%;background:#9db3dc;display:block;border:2px solid #fff}
+nav a.on{background:var(--b);transform:scale(1.3)}
+.logo{position:fixed;left:6vw;top:18px;z-index:5;font-weight:800;letter-spacing:.02em;color:#fff;mix-blend-mode:normal;background:var(--d);padding:6px 14px;border-radius:999px;user-select:none;cursor:default;font-size:15px}
+/* constructor */
+.cons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:22px;align-items:start}
+@media(max-width:900px){.cons{grid-template-columns:1fr}}
+.cat h4{margin:14px 0 8px;color:var(--m);font-size:14px}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;min-height:56px;width:100%;text-align:left;font:inherit;color:inherit}
+.it:active{background:#e6edfb}.it b{font-weight:600}.it small{display:block;color:var(--m)}
+.it .pl{background:var(--b);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none;font-size:20px}
+.panel{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--ln);position:sticky;top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px inherit;cursor:pointer;color:var(--m);min-height:40px}
+.tab.on{background:var(--d);color:#fff;border-color:var(--d)}
+input,select{font:inherit;border:1px solid var(--ln);border-radius:12px;padding:9px 10px;min-height:42px;background:#fff;color:var(--t);max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fb1ff;outline-offset:1px}
+.ln{display:grid;grid-template-columns:1fr 84px 70px 110px 30px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.ln input{width:100%;padding:6px 8px;min-height:38px;text-align:center}
+.ln .s{text-align:right;font-weight:600}.ln .x{border:0;background:none;color:#c0392b;font-size:22px;cursor:pointer}
+.hd{color:var(--m);font-size:12px}
+.tot{margin-top:14px;display:grid;gap:6px}
+.tot div{display:flex;justify-content:space-between;gap:10px}
+.tot .big{font-size:26px;font-weight:700;color:var(--b);border-top:2px solid var(--d);padding-top:10px;margin-top:4px}
+.sv{color:var(--ok);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+table.cmp td,table.cmp th{padding:6px 4px;border-bottom:1px solid var(--ln);text-align:right}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+.demo{background:#fff4d6;color:#7a5600;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+/* admin */
+.mod{position:fixed;inset:0;background:rgba(10,31,68,.7);z-index:20;display:none;overflow:auto;padding:4vw}
+.mod.on{display:block}
+.box{background:#fff;border-radius:var(--r);padding:24px;max-width:980px;margin:0 auto}
+.box h2{font-size:26px}
+.ar{display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr .8fr 34px;gap:6px;margin-bottom:6px}
+.ar input,.ar select{width:100%;padding:6px 8px;min-height:38px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.f2 label{font-size:12px;color:var(--m);display:grid;gap:3px}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block;padding:24px;font-size:13px}
+#pr table{width:100%;border-collapse:collapse}#pr td,#pr th{border-bottom:1px solid #ccc;padding:6px;text-align:right}#pr td:first-child,#pr th:first-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:6;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:26px;padding:10px 4vw;padding-top:calc(10px + env(safe-area-inset-top))}
+.top .logo{position:static;background:none;color:var(--b);font-size:21px;padding:0;letter-spacing:.04em}
+.top .menu{display:flex;gap:22px}.top .menu a{color:var(--t);text-decoration:none;font-weight:500;font-size:15px}
+.top .ph{margin-left:auto;text-align:right;font-size:12px;line-height:1.25;color:var(--m)}.top .ph b{display:block;color:var(--t);font-size:15px}
+@media(max-width:900px){.top .menu{display:none}}
+section{padding-top:96px}
+.sp{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.sp span{color:var(--m)}
+.pr{font-weight:700;color:var(--b);margin:14px 0 10px}.tc .btn{width:100%}
+.ar2{display:grid;grid-template-columns:1fr 90px 30px;gap:8px;margin-bottom:8px}.ar2 select,.ar2 input{width:100%}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:14px}.bars i{flex:1;background:var(--b);border-radius:4px 4px 0 0;display:block}
+.note{background:#e6edfb;border-radius:16px;padding:16px 20px;margin-top:18px;font-size:14px;color:var(--d)}.note li{margin:4px 0 4px 18px}
+details{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;min-height:28px}details p{color:var(--m);margin-top:8px}
+footer{background:var(--d);color:#cfe0ff;padding:36px 6vw;font-size:14px}footer b{color:#fff;font-size:20px;display:block}
+</style></head><body>
+<header class="top"><div class="logo" id="logo">BUSINESS</div><div class="menu"><a href="#tariffs">Тарифы</a><a href="#s3">Подключение</a><a href="#s5">Конструктор</a><a href="#agent">Доход партнёра</a><a href="#faq">Вопросы</a></div><div class="ph"><span>Отдел продаж</span><b id="hTel"></b></div></header>
+<nav id="nav"></nav>
+
+<section class="hero" id="s1">
+ <h1>Связь, безопасность и сервис<br>для вашего бизнес-центра<br>и его арендаторов</h1>
+ <p class="l" id="heroSub">Один оператор: интернет, видеонаблюдение, телефония и ЦОД. Соберём предложение прямо на встрече и сразу покажем цифры.</p>
+ <div><a class="btn" href="#s5">Собрать предложение</a></div>
+</section>
+
+<section id="s2">
+ <h2>Почему Sarkor</h2><p class="l">Оператор в Ташкенте с 1996 года. Работаем так, чтобы у арендаторов не было перебоев.</p>
+ <div class="grid">
+  <div class="card"><div class="stat">30</div><h3>лет на рынке</h3><p>Интернет, хостинг, видеонаблюдение, VoIP и IPTV.</p></div>
+  <div class="card"><h3>Бесперебойная сеть</h3><p>Качественное оборудование и мониторинг сетей 24/7.</p></div>
+  <div class="card"><h3>Поддержка 24/7</h3><p>Круглосуточный сервис и быстрое решение технических проблем.</p></div>
+  <div class="card"><h3>Гибкие условия</h3><p>Тарифы под задачи бизнеса, с возможностью масштабирования.</p></div>
+ </div>
+</section>
+
+<section id="tariffs">
+ <h2>Тарифы на интернет для бизнеса</h2><p class="l" id="tarSub"></p>
+ <div class="tabs" id="tabsT" style="margin-top:18px"></div><div class="grid" id="tarGrid"></div>
+ <p class="l" style="font-size:14px;margin-top:16px">Регистрационная плата — 200 тысяч сум. В тариф входит один статический IP-адрес.</p>
+</section>
+
+<section id="s3">
+ <h2>Подключим там, где находится бизнес</h2><p class="l">Технологию подбираем под здание и задачи арендатора.</p>
+ <div class="grid">
+  <div class="card"><h3>ВОЛС</h3><p>Оптический кабель прямо на объект. Основной способ для офисов и бизнес-центров.</p><div class="k">Офисы · БЦ · филиалы</div></div>
+  <div class="card"><h3>РРЛ</h3><p>Радиоканал «точка — точка», когда кабель проложить нельзя или долго.</p><div class="k">Объекты без оптики · резерв</div></div>
+  <div class="card"><h3>Мультисим</h3><p>Несколько SIM разных операторов в одном устройстве: одна сеть недоступна — связь идёт через другую.</p><div class="k">Резервный канал</div></div>
+ </div>
+</section>
+
+<section id="s4">
+ <h2>Что можем предложить</h2><p class="l">Всё, что нужно зданию, в одном договоре.</p>
+ <div class="grid">
+  <div class="card"><h3>Интернет</h3><p>Grand All — одна скорость круглосуточно. Grand Day — полная скорость днём. 100–500 Мбит/с, безлимит, статический IP.</p></div>
+  <div class="card"><h3>Видеонаблюдение</h3><p>Решения для бизнес-центров и ТРЦ, видеоаналитика.</p></div>
+  <div class="card"><h3>Телефония</h3><p>VoIP и SIP под задачи: офис, колл-центр, филиалы.</p></div>
+  <div class="card"><h3>ЦОД</h3><p>Размещение оборудования и инфраструктура.</p></div>
+ </div>
+</section>
+
+<section id="s5">
+ <h2>Конструктор предложения</h2>
+ <div class="row"><input id="client" placeholder="Бизнес-центр / контакт" style="min-width:260px"><label class="row" style="margin:0"><input type="checkbox" id="vat" style="min-height:auto"> цены с НДС</label></div>
+ <div class="cons">
+  <div id="cat"></div>
+  <div class="panel" id="panel"></div>
+ </div>
+</section>
+
+<section id="agent">
+ <h2>Доход партнёра от подключений</h2><p class="l">Только услуга «Интернет». Вознаграждение — процент от суммы, которую абонент фактически платит по тарифу.</p>
+ <div class="cons">
+  <div class="panel" style="position:static"><h4 style="margin-bottom:10px">Клиенты из вашего бизнес-центра</h4><div id="agRows"></div>
+   <div class="row"><button class="btn s g" id="agAdd">+ клиент</button><button class="btn s g" id="agImp">Из предложения</button></div>
+   <div class="f2"><label>Вознаграждение, %<input id="agPct" inputmode="decimal"></label><label>База расчёта<select id="agVat"><option value="0">Тариф без НДС</option><option value="1">Тариф с НДС</option></select></label><label>Отключения в месяц, %<input id="agCh" inputmode="decimal"></label><label>Новых клиентов в месяц<input id="agAdd2" inputmode="numeric"></label></div>
+  </div>
+  <div class="panel" id="agRes" style="position:static"></div>
+ </div>
+ <div class="note"><b>Условия агентского договора</b><ul><li>Процент от суммы, фактически уплаченной абонентом за подключённый тариф (размер согласуется).</li><li>Выплата ежемесячно, пока договор с абонентом действует и долг не превышает одной месячной платы.</li><li>Поручение выполнено, когда абонент подключился и внёс предоплату: не меньше месяца плюс регистрационная плата.</li><li>Выплата в сумах на расчётный счёт в течение 5 банковских дней после подписания счёт-фактуры.</li><li>Регистрационная плата в базу вознаграждения не входит. Расчёт ориентировочный.</li></ul></div>
+</section>
+
+<section id="faq">
+ <h2>Если остались вопросы</h2><div style="margin-top:20px;max-width:820px">
+ <details><summary>Как выбрать тариф для бизнеса?</summary><p>Подберите скорость под число сотрудников и задачи: 100, 200, 300 и 500 Мбит/с. Grand All даёт одну скорость круглосуточно. Grand Day — для компаний, которые работают днём.</p></details>
+ <details><summary>Сколько стоит подключение?</summary><p>Цена тарифа рассчитывается индивидуально. Регистрационная плата — 200 тысяч сум. Менеджер подготовит предложение под бизнес.</p></details>
+ <details><summary>Что входит в тариф кроме интернета?</summary><p>Безлимитный трафик, скорость в TAS-IX, равная скорости тарифа, один статический IP-адрес, SarkorTV и Kinoman.</p></details>
+ <details><summary>Можно ли подключить офис, если в здании нет оптики?</summary><p>Да: по радиорелейной линии «точка — точка» или через мультисим-устройство.</p></details>
+ <details><summary>Как считается вознаграждение партнёра?</summary><p>Процент от ежемесячной платы абонента по тарифу «Интернет», пока абонент действующий и без задолженности. Калькулятор выше показывает доход по выбранным клиентам.</p></details>
+ <details><summary>Когда начинаются выплаты?</summary><p>После подключения абонента и его предоплаты. Выплата идёт по утверждённому отчёту в течение 5 банковских дней после подписания счёт-фактуры.</p></details>
+ </div>
+</section>
+
+<section id="s6">
+ <h2>Следующий шаг</h2><p class="l">Согласуем состав услуг, проведём обследование объекта и подготовим договор.</p>
+ <div class="grid"><div class="card"><h3>Отдел продаж</h3><p id="tel" style="font-size:24px;color:var(--b);font-weight:700"></p></div>
+ <div class="card"><h3>Регистрационная плата</h3><p>Входит в предложение отдельной строкой.</p></div></div>
+</section>
+
+<footer><b>30 лет с вами</b>Sarkor Telecom — интернет-провайдер в Ташкенте с 1996 года. Отдел продаж: <span id="fTel"></span> · Отдел обслуживания: +998 78 122 00 22</footer>
+<div class="mod" id="mod"><div class="box" id="box"></div></div>
+<div id="pr"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' сум';
+const num=v=>{v=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:0};
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEF={brand:'#0b5cff',co:'Sarkor Telecom',tel:'+998 78 122 00 33',vat:12,pin:'',demo:true,items:[
+{id:'a1',n:'Grand All 100',c:'Интернет',p:1500000,t:'m',u:'линия'},
+{id:'a2',n:'Grand All 200',c:'Интернет',p:2500000,t:'m',u:'линия'},
+{id:'a3',n:'Grand All 300',c:'Интернет',p:3500000,t:'m',u:'линия'},
+{id:'a4',n:'Grand All 500',c:'Интернет',p:5000000,t:'m',u:'линия'},
+{id:'b1',n:'Grand Day 100',c:'Интернет',p:1200000,t:'m',u:'линия'},
+{id:'a5',n:'Grand Day 200',c:'Интернет',p:2000000,t:'m',u:'линия'},
+{id:'b3',n:'Grand Day 300',c:'Интернет',p:2800000,t:'m',u:'линия'},
+{id:'b5',n:'Grand Day 500',c:'Интернет',p:4200000,t:'m',u:'линия'},
+{id:'a6',n:'Регистрационная плата',c:'Интернет',p:200000,t:'o',u:'подключение'},
+{id:'r1',n:'Резервный канал РРЛ',c:'Резерв',p:3000000,t:'m',u:'канал'},
+{id:'r2',n:'Мультисим-устройство',c:'Резерв',p:600000,t:'m',u:'устройство'},
+{id:'v1',n:'Видеокамера (аренда)',c:'Видеонаблюдение',p:150000,t:'m',u:'камера'},
+{id:'v2',n:'Монтаж камеры',c:'Видеонаблюдение',p:400000,t:'o',u:'камера'},
+{id:'s1',n:'SIP-номер',c:'Телефония',p:50000,t:'m',u:'номер'},
+{id:'d1',n:'Стойка в ЦОД',c:'ЦОД',p:4000000,t:'m',u:'стойка'}]};
+let DB=Object.assign({},DEF,ld('sk_db',{}));
+if(!Array.isArray(DB.items))DB.items=DEF.items;
+let S=Object.assign({client:'',vat:false,cur:0,offers:[{n:'Вариант A',m:12,l:[]}]},ld('sk_st',{}));
+if(!Array.isArray(S.offers)||!S.offers.length)S.offers=[{n:'Вариант A',m:12,l:[]}];
+if(!S.offers[S.cur])S.cur=0;
+S.ag=Object.assign({rows:[],pct:20,vat:0,churn:0,add:0},S.ag);
+const saveS=()=>sv('sk_st',S), saveD=()=>sv('sk_db',DB);
+const item=id=>DB.items.find(i=>i.id===id);
+function theme(){document.documentElement.style.setProperty('--b',/^#[0-9a-f]{6}$/i.test(DB.brand)?DB.brand:'#0b5cff');$('#tel').textContent=DB.tel;$('#hTel').textContent=DB.tel;$('#fTel').textContent=DB.tel;$('#logo').textContent=DB.co.toUpperCase();document.title=DB.co+' — предложение'}
+function calc(o){let M=0,O=0,sv=0;o.l.forEach(l=>{const it=item(l.id);if(!it)return;const f=it.p*l.q,s=f*(1-l.d/100);sv+=f-s;it.t==='m'?M+=s:O+=s});
+ const k=S.vat?1+num(DB.vat)/100:1;const net=M*o.m+O;return{M:M*k,O:O*k,sv:sv*k,T:net*k,v:net*(k-1),net}}
+function renderCat(){const cats=[...new Set(DB.items.map(i=>i.c))];
+ $('#cat').innerHTML=(DB.demo?'<div class="demo">Демо-цены. Замените их в админ-панели (5 касаний по логотипу).</div>':'')+
+ cats.map(c=>'<div class="cat"><h4>'+esc(c)+'</h4>'+DB.items.filter(i=>i.c===c).map(i=>
+ '<button class="it" data-add="'+esc(i.id)+'"><span><b>'+esc(i.n)+'</b><small>'+fmt(i.p)+(i.t==='m'?' / мес':' разово')+' · за '+esc(i.u)+'</small></span><span class="pl">+</span></button>').join('')+'</div>').join('')}
+function renderPanel(){const o=S.offers[S.cur],t=calc(o);
+ $('#vat').checked=S.vat;
+ let h='<div class="tabs">'+S.offers.map((x,i)=>'<button class="tab'+(i===S.cur?' on':'')+'" data-tab="'+i+'">'+esc(x.n)+'</button>').join('')+(S.offers.length<3?'<button class="tab" data-newtab>+ вариант</button>':'')+'</div>';
+ h+='<div class="row"><label>Срок: <select data-term>'+[12,24,36,48].map(m=>'<option value="'+m+'"'+(o.m===m?' selected':'')+'>'+m+' мес</option>').join('')+'</select></label></div>';
+ if(!o.l.length)h+='<p style="color:var(--m);padding:24px 0">Нажмите на услугу слева, чтобы добавить её в предложение.</p>';
+ else h+='<div class="ln hd"><span>Услуга</span><span>Кол-во</span><span>Скидка %</span><span style="text-align:right">Сумма</span><span></span></div>'+o.l.map((l,i)=>{const it=item(l.id);if(!it)return'';const s=it.p*l.q*(1-l.d/100);
+ return'<div class="ln"><span>'+esc(it.n)+'<br><small style="color:var(--m)">'+fmt(it.p)+(it.t==='m'?'/мес':' разово')+'</small></span><input inputmode="numeric" data-q="'+i+'" value="'+l.q+'"><input inputmode="decimal" data-d="'+i+'" value="'+l.d+'"><span class="s">'+fmt(s)+'</span><button class="x" data-del="'+i+'" aria-label="Удалить">×</button></div>'}).join('');
+ h+='<div class="tot"><div><span>Ежемесячно</span><b>'+fmt(t.M)+'</b></div><div><span>Разовые платежи</span><b>'+fmt(t.O)+'</b></div>'+
+ (t.sv>0?'<div class="sv"><span>Скидка клиента</span><span>−'+fmt(t.sv)+'</span></div>':'')+
+ (S.vat?'<div><span>В т.ч. НДС '+num(DB.vat)+'%</span><span>'+fmt(t.v)+'</span></div>':'')+
+ '<div class="big"><span>За '+o.m+' мес</span><span>'+fmt(t.T)+'</span></div></div>';
+ if(S.offers.length>1)h+='<table class="cmp"><tr><th>Вариант</th><th>В месяц</th><th>Разово</th><th>За срок</th></tr>'+S.offers.map(x=>{const c=calc(x);return'<tr><td>'+esc(x.n)+' ('+x.m+' мес)</td><td>'+fmt(c.M)+'</td><td>'+fmt(c.O)+'</td><td><b>'+fmt(c.T)+'</b></td></tr>'}).join('')+'</table>';
+ h+='<div class="row"><button class="btn s" data-print>Печать / PDF</button><button class="btn s g" data-clear>Очистить вариант</button>'+(S.offers.length>1?'<button class="btn s g" data-rm>Удалить вариант</button>':'')+'</div>';
+ $('#panel').innerHTML=h}
+function render(){theme();renderCat();renderPanel();renderTar();renderAg();$('#client').value=S.client}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('#mod'))return;const o=S.offers[S.cur];
+ if(t.dataset.add){const l=o.l.find(x=>x.id===t.dataset.add);l?l.q++:o.l.push({id:t.dataset.add,q:1,d:0});if(t.classList.contains('tb')){t.textContent='Добавлено ✓';setTimeout(()=>{t.textContent='В предложение'},1300)}}
+ else if(t.dataset.del)o.l.splice(+t.dataset.del,1);
+ else if(t.dataset.tab)S.cur=+t.dataset.tab;
+ else if('newtab' in t.dataset){S.offers.push({n:'Вариант '+'ABC'[S.offers.length],m:12,l:[]});S.cur=S.offers.length-1}
+ else if('clear' in t.dataset)o.l=[];
+ else if('rm' in t.dataset){S.offers.splice(S.cur,1);S.cur=0}
+ else if('print' in t.dataset){doPrint();return}
+ else return;saveS();renderPanel()});
+document.addEventListener('change',e=>{const t=e.target,o=S.offers[S.cur];
+ if(t.id==='vat'){S.vat=t.checked}else if('term' in t.dataset){o.m=+t.value}else return;saveS();renderPanel()});
+document.addEventListener('input',e=>{const t=e.target,o=S.offers[S.cur];
+ if(t.id==='client'){S.client=t.value.slice(0,120);saveS();return}
+ if(t.dataset.q!==undefined){o.l[+t.dataset.q].q=Math.min(9999,Math.max(1,Math.round(num(t.value))||1))}
+ else if(t.dataset.d!==undefined){o.l[+t.dataset.d].d=Math.min(100,num(t.value))}else return;
+ saveS();const a=document.activeElement,k=a.dataset.q!==undefined?'q':'d',i=a.dataset[k];renderPanel();
+ const n=$('[data-'+k+'="'+i+'"]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}});
+function doPrint(){const o=S.offers[S.cur],t=calc(o),k=S.vat?1+num(DB.vat)/100:1;
+ $('#pr').innerHTML='<h2>'+esc(DB.co)+' — коммерческое предложение</h2><p>Для: '+esc(S.client||'—')+' · '+new Date().toLocaleDateString('ru-RU')+' · '+esc(o.n)+', срок '+o.m+' мес · '+(S.vat?'цены с НДС':'цены без НДС')+'</p><br><table><tr><th>Услуга</th><th>Кол-во</th><th>Цена</th><th>Скидка</th><th>Сумма</th></tr>'+
+ o.l.map(l=>{const it=item(l.id);if(!it)return'';return'<tr><td>'+esc(it.n)+(it.t==='m'?' (мес)':' (разово)')+'</td><td>'+l.q+'</td><td>'+fmt(it.p*k)+'</td><td>'+l.d+'%</td><td>'+fmt(it.p*l.q*(1-l.d/100)*k)+'</td></tr>'}).join('')+
+ '</table><br><p>Ежемесячно: <b>'+fmt(t.M)+'</b><br>Разово: <b>'+fmt(t.O)+'</b><br>Итого за '+o.m+' мес: <b>'+fmt(t.T)+'</b></p><br><p>'+esc(DB.tel)+'</p>';
+ window.print()}
+/* nav */
+const secs=[...document.querySelectorAll('section')];
+$('#nav').innerHTML=secs.map(s=>'<a href="#'+s.id+'" aria-label="'+s.id+'"></a>').join('');
+const dots=[...document.querySelectorAll('#nav a')];
+secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dots.forEach((d,i)=>d.classList.toggle('on',secs[i]===e.target))}),{threshold:.45}).observe(s));
+/* admin */
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sk|'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const c of 'sk|'+s)x=(x*33^c.charCodeAt(0))>>>0;return'f'+x}}
+let taps=[],AD=null,fails=0,lockUntil=0;
+$('#logo').addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<3000);taps.push(n);if(taps.length>=5){taps=[];openAdmin()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a')openAdmin();if(e.key==='Escape')closeAdmin()});
+function closeAdmin(){$('#mod').classList.remove('on');$('#box').innerHTML='';AD=null}
+function openAdmin(){$('#mod').classList.add('on');const first=!DB.pin;
+ $('#box').innerHTML='<h2>'+(first?'Задайте PIN администратора':'Админ-панель')+'</h2><p class="l" style="font-size:15px">'+(first?'Минимум 4 цифры. Без PIN данные не открываются.':'Введите PIN.')+'</p><div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><button class="btn s" id="pinOk">'+(first?'Сохранить PIN':'Войти')+'</button><button class="btn s g" id="pinX">Закрыть</button></div><p id="pe" style="color:#c0392b"></p>';
+ $('#pinX').onclick=closeAdmin;
+ $('#pinOk').onclick=async()=>{const v=$('#pin').value;
+  if(Date.now()<lockUntil){$('#pe').textContent='Подождите '+Math.ceil((lockUntil-Date.now())/1000)+' сек.';return}
+  if(first){if(!/^\d{4,12}$/.test(v)){$('#pe').textContent='PIN: от 4 до 12 цифр.';return}DB.pin=await hash(v);saveD();adminUI()}
+  else if(await hash(v)===DB.pin){fails=0;adminUI()}
+  else{fails++;if(fails>=3){lockUntil=Date.now()+30000*fails}$('#pe').textContent='Неверный PIN.'}};
+ $('#pin').focus()}
+function adminUI(){AD=JSON.parse(JSON.stringify(DB));const cs=['Интернет','Резерв','Видеонаблюдение','Телефония','ЦОД'];
+ $('#box').innerHTML='<h2>Админ-панель</h2><div class="f2">'+
+ '<label>Компания<input data-g="co" value="'+esc(AD.co)+'"></label><label>Телефон<input data-g="tel" value="'+esc(AD.tel)+'"></label><label>НДС, %<input data-g="vat" inputmode="decimal" value="'+esc(AD.vat)+'"></label><label>Цвет бренда<input data-g="brand" type="color" value="'+esc(AD.brand)+'"></label></div>'+
+ '<h4 style="margin:10px 0 6px">Каталог услуг</h4><div class="ar hd"><span>Название</span><span>Категория</span><span>Цена, сум</span><span>Тип</span><span>Единица</span><span></span></div><div id="rows"></div>'+
+ '<div class="row"><button class="btn s g" id="addRow">+ услуга</button></div><hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">'+
+ '<div class="row"><button class="btn" id="save">Сохранить</button><button class="btn g s" id="exp">Скачать резервную копию</button><label class="btn g s" style="cursor:pointer">Загрузить копию<input type="file" id="imp" accept=".json" hidden></label><button class="btn g s" id="np">Сменить PIN</button><button class="btn g s" id="rst" style="color:#c0392b">Сбросить всё</button><button class="btn g s" id="cl">Закрыть</button></div><p id="am" class="sv"></p>';
+ rows();
+ $('#box').oninput=e=>{const t=e.target;if(t.dataset.g)AD[t.dataset.g]=t.value;else if(t.dataset.r){const r=AD.items[+t.dataset.r];r[t.dataset.f]=t.dataset.f==='p'?num(t.value):t.value}};
+ $('#box').onchange=e=>{const t=e.target;if(t.dataset.f==='t')AD.items[+t.dataset.r].t=t.value};
+ $('#box').onclick=async e=>{const t=e.target.closest('button,label'),i=t&&t.dataset.rd;
+  if(i!==undefined&&i!==''){AD.items.splice(+i,1);rows()}};
+ $('#addRow').onclick=()=>{AD.items.push({id:'x'+Date.now().toString(36),n:'Новая услуга',c:'Интернет',p:0,t:'m',u:'шт'});rows()};
+ $('#save').onclick=()=>{AD.vat=num(AD.vat);AD.demo=false;DB=AD;saveD();S.offers.forEach(o=>o.l=o.l.filter(l=>item(l.id)));saveS();render();$('#am').textContent='Сохранено.';AD=JSON.parse(JSON.stringify(DB))};
+ $('#cl').onclick=closeAdmin;
+ $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='sarkor_backup.json';a.click()};
+ $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.items))throw 0;j.items=j.items.map(x=>({id:String(x.id||'i'+Math.random().toString(36).slice(2)),n:String(x.n||''),c:String(x.c||''),p:num(x.p),t:x.t==='o'?'o':'m',u:String(x.u||'шт')}));DB=Object.assign({},DEF,j,{pin:DB.pin});saveD();render();adminUI()}catch(x){$('#am').textContent='Файл не подходит.'}};r.readAsText(f)};
+ $('#np').onclick=async()=>{const v=prompt('Новый PIN (4–12 цифр):');if(v&&/^\d{4,12}$/.test(v)){DB.pin=await hash(v);saveD();$('#am').textContent='PIN изменён.'}};
+ $('#rst').onclick=()=>{if(confirm('Удалить каталог, предложения и PIN на этом устройстве?')){try{localStorage.removeItem('sk_db');localStorage.removeItem('sk_st')}catch(e){}location.reload()}}}
+function rows(){$('#rows').innerHTML=AD.items.map((r,i)=>'<div class="ar"><input data-r="'+i+'" data-f="n" value="'+esc(r.n)+'"><input data-r="'+i+'" data-f="c" value="'+esc(r.c)+'"><input data-r="'+i+'" data-f="p" inputmode="numeric" value="'+esc(r.p)+'"><select data-r="'+i+'" data-f="t"><option value="m"'+(r.t==='m'?' selected':'')+'>в месяц</option><option value="o"'+(r.t==='o'?' selected':'')+'>разово</option></select><input data-r="'+i+'" data-f="u" value="'+esc(r.u)+'"><button class="x" style="border:0;background:none;color:#c0392b;font-size:22px;cursor:pointer" data-rd="'+i+'" aria-label="Удалить">×</button></div>').join('')}
+const TAR={all:[['a1',100],['a2',200],['a3',300],['a4',500]],day:[['b1',100,20],['a5',200,30],['b3',300,40],['b5',500,50]]};
+let tk='all';
+function renderTar(){const day=tk==='day';
+ $('#tabsT').innerHTML=[['all','Grand All'],['day','Grand Day']].map(x=>'<button class="tab'+(tk===x[0]?' on':'')+'" data-tk="'+x[0]+'">'+x[1]+'</button>').join('');
+ $('#tarSub').textContent=day?'Для компаний, которые работают днём: полная скорость с 01:00 до 20:00, вечером ниже.':'Для среднего и крупного бизнеса, чья деятельность сосредоточена круглосуточно.';
+ $('#tarGrid').innerHTML=TAR[tk].map(r=>{const it=item(r[0]),sp=r[1];
+  const rows=(day?[['С 01:00 до 20:00',sp+' Мбит/с'],['С 20:00 до 01:00',r[2]+' Мбит/с']]:[['Скорость',sp+' Мбит/с']]).concat([['Скорость в TAS-IX',sp+' Мбит/с']],sp>100?[['Технология','GPON']]:[],[['Безлимит','✓'],['Статический IP','✓'],['SarkorTV','✓'],['Kinoman','✓']]);
+  return'<div class="card tc"><h3>'+(day?'Grand Day ':'Grand All ')+sp+'</h3>'+rows.map(x=>'<div class="sp"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'<div class="pr">'+(it&&!DB.demo?fmt(it.p)+' / мес':'Индивидуальная цена')+'</div>'+(it?'<button class="btn s tb" data-add="'+esc(it.id)+'">В предложение</button>':'')+'</div>'}).join('')}
+const inet=()=>DB.items.filter(i=>i.c==='Интернет'&&i.t==='m');
+function agRows(){const L=inet(),g=S.ag;$('#agRows').innerHTML=g.rows.length?g.rows.map((r,i)=>'<div class="ar2"><select data-as="'+i+'">'+L.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===r.id?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select><input inputmode="numeric" data-aq="'+i+'" value="'+r.q+'" aria-label="Абонентов"><button class="x" style="border:0;background:none;color:#c0392b;font-size:22px;cursor:pointer" data-ad="'+i+'" aria-label="Удалить">×</button></div>').join(''):'<p style="color:var(--m);margin-bottom:10px">Выберите тариф клиента и укажите, сколько абонентов он приведёт.</p>'}
+function agRes(){const g=S.ag,k=g.vat?1+num(DB.vat)/100:1,p=num(g.pct)/100;let n=0,pay=0;
+ const rs=g.rows.map(r=>{const it=item(r.id);if(!it)return'';const pm=it.p*k*r.q;n+=r.q;pay+=pm;return'<tr><td>'+esc(it.n)+'</td><td>'+r.q+'</td><td>'+fmt(pm)+'</td><td><b>'+fmt(pm*p)+'</b></td></tr>'}).join('');
+ const avg=n?pay/n:0,ch=num(g.churn)/100,ad=Math.round(num(g.add));let a=n,tot=0;const bars=[];
+ for(let m=1;m<=12;m++){if(m>1)a=a*(1-ch)+ad;const inc=a*avg*p;tot+=inc;bars.push(inc)}
+ const mx=Math.max(...bars,1);
+ $('#agRes').innerHTML=(n?'<table class="cmp"><tr><th>Тариф</th><th>Абонентов</th><th>Платят в мес</th><th>Ваш доход в мес</th></tr>'+rs+'</table>':'<p style="color:var(--m)">Добавьте клиентов слева — доход посчитается сразу.</p>')+
+ '<div class="tot"><div><span>Доход в месяц ('+num(g.pct)+'%)</span><b>'+fmt(pay*p)+'</b></div><div class="big"><span>За 12 месяцев</span><span>'+fmt(tot)+'</span></div><div><span>Абонентов к 12-му месяцу</span><b>'+Math.round(a)+'</b></div></div>'+
+ '<div class="bars">'+bars.map((b,i)=>'<i style="height:'+Math.max(4,b/mx*100)+'%" title="Мес. '+(i+1)+': '+fmt(b)+'"></i>').join('')+'</div><div class="hd" style="display:flex;justify-content:space-between"><span>1-й месяц</span><span>12-й месяц</span></div>'+
+ '<div class="row"><button class="btn s" id="agPrint">Печать / PDF</button></div>'}
+function renderAg(){const g=S.ag;$('#agPct').value=g.pct;$('#agVat').value=g.vat;$('#agCh').value=g.churn;$('#agAdd2').value=g.add;agRows();agRes()}
+document.addEventListener('input',e=>{const t=e.target,g=S.ag;let h=1;
+ if(t.id==='agPct')g.pct=Math.min(100,num(t.value));else if(t.id==='agCh')g.churn=Math.min(100,num(t.value));else if(t.id==='agAdd2')g.add=Math.min(9999,Math.round(num(t.value)));
+ else if(t.dataset.aq!==undefined)g.rows[+t.dataset.aq].q=Math.min(99999,Math.round(num(t.value)));else h=0;
+ if(h){saveS();agRes()}});
+document.addEventListener('change',e=>{const t=e.target,g=S.ag;
+ if(t.id==='agVat')g.vat=+t.value;else if(t.dataset.as!==undefined)g.rows[+t.dataset.as].id=t.value;else return;saveS();agRes()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('#mod'))return;const g=S.ag;
+ if(t.dataset.tk){tk=t.dataset.tk;renderTar();return}
+ if(t.id==='agAdd'){const L=inet();if(!L.length)return;g.rows.push({id:L[0].id,q:1})}
+ else if(t.dataset.ad!==undefined)g.rows.splice(+t.dataset.ad,1);
+ else if(t.id==='agImp'){S.offers[S.cur].l.forEach(l=>{const it=item(l.id);if(it&&it.c==='Интернет'&&it.t==='m'){const r=g.rows.find(x=>x.id===l.id);r?r.q+=l.q:g.rows.push({id:l.id,q:l.q})}})}
+ else if(t.id==='agPrint'){$('#pr').innerHTML='<h2>'+esc(DB.co)+' — расчёт вознаграждения партнёра (услуга «Интернет»)</h2><p>Для: '+esc(S.client||'—')+' · '+new Date().toLocaleDateString('ru-RU')+'</p><br>'+$('#agRes').innerHTML.replace(/<div class="bars">.*?<\/div>/,'').replace(/<button.*?<\/button>/,'')+'<p>Расчёт ориентировочный, фактическая выплата — по условиям подписанного договора.</p>';window.print();return}
+ else return;saveS();agRows();agRes()});
+
+render();
+</script></body></html>
